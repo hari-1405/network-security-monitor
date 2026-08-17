@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <title>Network Packets - Network Security Monitor</title>
+
+    <style>
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f4f6f8;
+            color: #1f2937;
+        }
+
+        header {
+            background: #111827;
+            color: white;
+            padding: 25px 5%;
+        }
+
+        nav {
+            background: #1f2937;
+            padding: 0 5%;
+        }
+
+        nav a {
+            display: inline-block;
+            color: white;
+            text-decoration: none;
+            padding: 15px 20px;
+        }
+
+        nav a:hover {
+            background: #374151;
+        }
+
+        .container {
+            width: 95%;
+            max-width: 1500px;
+            margin: 30px auto;
+        }
+
+        .section {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th,
+        td {
+            padding: 11px;
+            border-bottom: 1px solid #ddd;
+            text-align: left;
+            white-space: nowrap;
+        }
+
+        th {
+            background: #f8fafc;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<header>
+    <h1>Network Packets</h1>
+</header>
+
+<nav>
+    <a href="/">Dashboard</a>
+    <a href="/scans">Port Scans</a>
+    <a href="/packets">Network Packets</a>
+    <a href="/alerts">Security Alerts</a>
+</nav>
+
+<div class="container">
+
+    <div class="section">
+
+        <h2>Captured Packets</h2>
+
+        <table>
+
+            <tr>
+                <th>Timestamp</th>
+                <th>Source IP</th>
+                <th>Destination IP</th>
+                <th>Protocol</th>
+                <th>Source Port</th>
+                <th>Destination Port</th>
+            </tr>
+
+            {% for packet in packets %}
+
+            <tr>
+
+                <td>{{ packet.timestamp }}</td>
+                <td>{{ packet.source_ip }}</td>
+                <td>{{ packet.destination_ip }}</td>
+                <td>{{ packet.protocol }}</td>
+                <td>{{ packet.source_port or "-" }}</td>
+                <td>{{ packet.destination_port or "-" }}</td>
+
+            </tr>
+
+            {% endfor %}
+
+        </table>
+
+    </div>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <title>Port Scans - Network Security Monitor</title>
+
+    <style>
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f4f6f8;
+            color: #1f2937;
+        }
+
+        header {
+            background: #111827;
+            color: white;
+            padding: 25px 5%;
+        }
+
+        nav {
+            background: #1f2937;
+            padding: 0 5%;
+        }
+
+        nav a {
+            display: inline-block;
+            color: white;
+            text-decoration: none;
+            padding: 15px 20px;
+        }
+
+        nav a:hover {
+            background: #374151;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1400px;
+            margin: 30px auto;
+        }
+
+        .section {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th,
+        td {
+            padding: 12px;
+            border-bottom: 1px solid #ddd;
+            text-align: left;
+        }
+
+        th {
+            background: #f8fafc;
+        }
+
+        .open {
+            color: #15803d;
+            font-weight: bold;
+        }
+
+        .closed {
+            color: #64748b;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<header>
+    <h1>Port Scan Results</h1>
+</header>
+
+<nav>
+    <a href="/">Dashboard</a>
+    <a href="/scans">Port Scans</a>
+    <a href="/packets">Network Packets</a>
+    <a href="/alerts">Security Alerts</a>
+</nav>
+
+<div class="container">
+
+    <div class="section">
+
+        <h2>Scan Results</h2>
+
+        <table>
+
+            <tr>
+                <th>Target</th>
+                <th>Port</th>
+                <th>State</th>
+                <th>Service</th>
+                <th>Timestamp</th>
+            </tr>
+
+            {% for scan in scan_results %}
+
+            <tr>
+
+                <td>{{ scan.target_ip }}</td>
+                <td>{{ scan.port }}</td>
+
+                <td>
+                    {% if scan.state == "OPEN" %}
+                        <span class="open">OPEN</span>
+                    {% else %}
+                        <span class="closed">{{ scan.state }}</span>
+                    {% endif %}
+                </td>
+
+                <td>{{ scan.service or "Unknown" }}</td>
+
+                <td>{{ scan.timestamp }}</td>
+
+            </tr>
+
+            {% endfor %}
+
+        </table>
+
+    </div>
+
+</div>
+
+</body>
+</html>
