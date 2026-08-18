@@ -59,7 +59,7 @@ network-security-monitor/
 Clone the repository:
 
 ```bash
-git clone <YOUR-GITHUB-REPOSITORY>
+git clone <https://github.com/hari-1405/network-security-monitor.git>
 cd network-security-monitor
 ```
 
