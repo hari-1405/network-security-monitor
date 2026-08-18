@@ -26,12 +26,23 @@ def load_packets():
         return []
 
 
+def is_valid_port(port):
+    """Return True when the value represents a valid TCP/UDP port."""
+    try:
+        port = int(port)
+    except (TypeError, ValueError):
+        return False
+
+    return 1 <= port <= 65535
+
+
 def detect_port_scan(packets):
     """
     Detect possible port scanning activity.
 
     A source IP is considered suspicious when it contacts
-    more than PORT_SCAN_THRESHOLD different destination ports.
+    PORT_SCAN_THRESHOLD or more different valid destination ports.
+    Invalid destination ports are ignored.
     """
 
     ports_by_source = defaultdict(set)
@@ -40,9 +51,10 @@ def detect_port_scan(packets):
         source_ip = packet.get("source_ip")
         destination_port = packet.get("destination_port")
 
-        if source_ip is None or destination_port is None:
+        if source_ip is None or not is_valid_port(destination_port):
             continue
 
+        destination_port = int(destination_port)
         ports_by_source[source_ip].add(destination_port)
 
     alerts = []
